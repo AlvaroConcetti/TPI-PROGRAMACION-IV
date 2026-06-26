@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!-- Sub-navegacion del panel de administracion. Parametro 'activo' marca la seccion. -->
+<div th:fragment="subnav(activo)" class="bg-white border-bottom mb-4">
+    <div class="container">
+        <ul class="nav nav-tabs border-0 pt-2">
+            <li class="nav-item">
+                <a class="nav-link" th:classappend="${activo == 'fechas'} ? 'active'"
+                   th:href="@{/admin/fechas}">Fechas</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" th:classappend="${activo == 'equipos'} ? 'active'"
+                   th:href="@{/admin/equipos}">Equipos</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" th:classappend="${activo == 'partidos'} ? 'active'"
+                   th:href="@{/admin/partidos}">Cruces</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" th:classappend="${activo == 'resultados'} ? 'active'"
+                   th:href="@{/admin/resultados}">Resultados</a>
+            </li>
+        </ul>
+    </div>
+</div>
+</body>
+</html>

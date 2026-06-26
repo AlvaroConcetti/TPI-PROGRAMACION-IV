@@ -1,0 +1,22 @@
+# Compilacion / build
+target/
+
+# Logs
+*.log
+
+# Variables de entorno locales (credenciales)
+.env
+*.env
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

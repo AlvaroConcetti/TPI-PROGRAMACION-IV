@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partidos — Admin — Prode</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<nav th:replace="~{fragments/nav :: navbar('admin')}"></nav>
+<div th:replace="~{fragments/adminnav :: subnav('partidos')}"></div>
+
+<main class="container my-4">
+
+    <div th:if="${mensajeExito}" class="alert alert-success" role="alert" th:text="${mensajeExito}"></div>
+    <div th:if="${mensajeError}" class="alert alert-danger" role="alert" th:text="${mensajeError}"></div>
+
+    <div class="page-header">
+        <h1>Cruces</h1>
+        <p>Creá los cruces, avanzá los estados y cargá los resultados.</p>
+    </div>
+
+    <!-- ============ Alta de cruce ============ -->
+    <div class="card mb-4">
+        <div class="card-header">Nuevo cruce</div>
+        <div class="card-body">
+            <form th:action="@{/admin/partidos}" method="post" class="row g-2 align-items-end">
+                <div class="col-md-3">
+                    <label class="form-label">Fecha</label>
+                    <select name="fechaId" class="form-select" required>
+                        <option value="" disabled selected>Elegir...</option>
+                        <option th:each="f : ${fechas}" th:value="${f.id}" th:text="${f.nombre}">Fecha</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Local</label>
+                    <select name="equipoLocalId" class="form-select" required>
+                        <option value="" disabled selected>Elegir...</option>
+                        <option th:each="e : ${equipos}" th:value="${e.id}" th:text="${e.nombre}">Equipo</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Visitante</label>
+                    <select name="equipoVisitanteId" class="form-select" required>
+                        <option value="" disabled selected>Elegir...</option>
+                        <option th:each="e : ${equipos}" th:value="${e.id}" th:text="${e.nombre}">Equipo</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Inicio</label>
+                    <input type="datetime-local" name="fechaHoraInicio" class="form-control" required>
+                </div>
+                <div class="col-md-1">
+                    <button type="submit" class="btn btn-primary w-100">Crear</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============ Listado y gestion ============ -->
+    <p th:if="${#lists.isEmpty(partidos)}" class="text-muted">No hay partidos cargados todavía.</p>
+
+    <div class="card" th:unless="${#lists.isEmpty(partidos)}">
+        <div class="card-body p-0">
+            <table class="table align-middle mb-0">
+                <thead>
+                <tr>
+                    <th>Fecha</th><th>Partido</th><th>Inicio</th>
+                    <th>Estado</th><th>Resultado</th><th>Acciones</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="p : ${partidos}">
+                    <td th:text="${p.fechaNombre}">Jornada</td>
+                    <td th:text="${p.equipoLocal.nombre + ' vs ' + p.equipoVisitante.nombre}">Local vs Visitante</td>
+                    <td><small class="text-muted" th:text="${p.inicioTexto}">fecha</small></td>
+                    <td><span class="badge bg-secondary" th:text="${p.estadoLabel}">ESTADO</span></td>
+                    <td class="marcador" th:text="${p.resultadoTexto}">2 - 1</td>
+                    <td>
+                        <div class="d-flex flex-wrap align-items-center gap-1">
+                            <!-- Avanzar estado -->
+                            <form th:if="${p.estado == 'POR_JUGARSE'}" th:action="@{/admin/partidos/{id}/estado(id=${p.id})}" method="post" class="d-inline">
+                                <input type="hidden" name="estado" value="EN_JUEGO">
+                                <button class="btn btn-sm btn-outline-primary" type="submit">▶ Iniciar</button>
+                            </form>
+                            <form th:if="${p.estado == 'EN_JUEGO'}" th:action="@{/admin/partidos/{id}/estado(id=${p.id})}" method="post" class="d-inline">
+                                <input type="hidden" name="estado" value="TIEMPO_EXTRA">
+                                <button class="btn btn-sm btn-outline-secondary" type="submit">Tiempo extra</button>
+                            </form>
+                            <form th:if="${p.estado == 'TIEMPO_EXTRA'}" th:action="@{/admin/partidos/{id}/estado(id=${p.id})}" method="post" class="d-inline">
+                                <input type="hidden" name="estado" value="PENALES">
+                                <button class="btn btn-sm btn-outline-secondary" type="submit">Penales</button>
+                            </form>
+
+                            <!-- Cargar resultado (estados en vivo). En TE/Penales pide el desempate. -->
+                            <form th:if="${p.estado == 'EN_JUEGO' or p.estado == 'TIEMPO_EXTRA' or p.estado == 'PENALES'}"
+                                  th:action="@{/admin/partidos/{id}/resultado(id=${p.id})}" method="post"
+                                  class="d-inline-flex align-items-center gap-1 flex-wrap"
+                                  data-confirm="¿Cargar el resultado? Esto finaliza el partido y reparte los puntos.">
+                                <span class="small text-muted">90'</span>
+                                <input type="number" min="0" name="golesLocalReal" class="form-control form-control-sm goles-input" required>
+                                <span>-</span>
+                                <input type="number" min="0" name="golesVisitanteReal" class="form-control form-control-sm goles-input" required>
+                                <!-- Desempate solo si esta en tiempo extra o penales -->
+                                <span th:if="${p.estado == 'TIEMPO_EXTRA' or p.estado == 'PENALES'}"
+                                      class="small text-muted ms-1"
+                                      th:text="${p.estado == 'PENALES'} ? 'PEN' : 'TE'">TE</span>
+                                <input th:if="${p.estado == 'TIEMPO_EXTRA' or p.estado == 'PENALES'}"
+                                       type="number" min="0" name="golesLocalDesempate" class="form-control form-control-sm goles-input" required>
+                                <span th:if="${p.estado == 'TIEMPO_EXTRA' or p.estado == 'PENALES'}">-</span>
+                                <input th:if="${p.estado == 'TIEMPO_EXTRA' or p.estado == 'PENALES'}"
+                                       type="number" min="0" name="golesVisitanteDesempate" class="form-control form-control-sm goles-input" required>
+                                <button class="btn btn-sm btn-success" type="submit">Cargar</button>
+                            </form>
+
+                            <span th:if="${p.estado == 'FINALIZADO'}" class="text-success fw-semibold me-1">Finalizado</span>
+
+                            <!-- Editar el cruce (solo si esta Por jugarse, RF4.2) -->
+                            <a th:if="${p.estado == 'POR_JUGARSE'}" th:href="@{/admin/partidos/{id}/editar(id=${p.id})}"
+                               class="btn btn-sm btn-outline-primary">Editar</a>
+
+                            <!-- Eliminar (solo si esta Por jugarse y sin pronosticos, RF4.5) -->
+                            <form th:if="${p.estado == 'POR_JUGARSE'}" th:action="@{/admin/partidos/{id}/eliminar(id=${p.id})}" method="post"
+                                  class="d-inline" data-confirm="¿Eliminar este partido?">
+                                <button class="btn btn-sm btn-outline-danger" type="submit">Eliminar</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

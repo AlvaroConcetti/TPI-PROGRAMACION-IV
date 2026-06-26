@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis pronósticos — Prode</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<!-- Navegacion -->
+<nav th:replace="~{fragments/nav :: navbar('mis')}"></nav>
+
+<main class="container my-4">
+
+    <div class="page-header">
+        <h1>Mis pronósticos</h1>
+        <p>Compará lo que pronosticaste con el resultado final y mirá tus puntos.</p>
+    </div>
+
+    <p th:if="${#lists.isEmpty(pronosticos)}" class="text-muted">
+        Todavía no cargaste ningún pronóstico. Andá a <a th:href="@{/partidos}">Partidos</a> para empezar.
+    </p>
+
+    <div class="card" th:unless="${#lists.isEmpty(pronosticos)}">
+        <div class="card-body p-0">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Partido</th>
+                    <th>Mi pronóstico</th>
+                    <th>Resultado final</th>
+                    <th>Puntos</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="pr : ${pronosticos}">
+                    <td th:text="${pr.fecha}">Fecha 1</td>
+                    <td th:text="${pr.partido}">Local vs Visitante</td>
+                    <td class="marcador" th:text="${pr.golesLocalPred + ' - ' + pr.golesVisitantePred}">0 - 0</td>
+                    <td>
+                        <span th:if="${pr.golesLocalReal != null}" class="marcador"
+                              th:text="${pr.resultadoFinalTexto}">0 - 0</span>
+                        <span th:if="${pr.golesLocalReal == null}" class="text-muted">Pendiente</span>
+                    </td>
+                    <td>
+                        <span th:if="${pr.puntosObtenidos != null}" class="fw-bold"
+                              th:text="${pr.puntosObtenidos}">0</span>
+                        <span th:if="${pr.puntosObtenidos == null}" class="text-muted">—</span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

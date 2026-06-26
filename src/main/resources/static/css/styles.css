@@ -1,0 +1,253 @@
+/* =====================================================================
+   Prode — tema deportivo minimalista.
+   Paleta verde sobria, tipografia Inter, mucho espacio en blanco.
+   Todo el estilo vive aca (no inline ni en los templates).
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --verde: #15803d;          /* color principal */
+    --verde-oscuro: #14532d;   /* navbar / hover */
+    --verde-suave: #dcfce7;    /* fondos sutiles */
+    --bg: #f5f7f6;             /* fondo general */
+    --texto: #1f2937;
+    --muted: #6b7280;
+    --borde: #e9ecef;
+    --linea: #f1f3f5;
+}
+
+* {
+    font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--texto);
+}
+
+/* ---------------- Navbar ---------------- */
+.prode-navbar {
+    background-color: var(--verde-oscuro);
+    padding-top: .6rem;
+    padding-bottom: .6rem;
+}
+
+.prode-navbar .navbar-brand {
+    font-weight: 700;
+    letter-spacing: .2px;
+}
+
+.prode-navbar .nav-link {
+    color: rgba(255, 255, 255, .75);
+    font-weight: 500;
+    padding-left: .9rem;
+    padding-right: .9rem;
+}
+
+.prode-navbar .nav-link:hover {
+    color: #fff;
+}
+
+.prode-navbar .nav-link.active {
+    color: #fff;
+    font-weight: 600;
+}
+
+.prode-navbar .badge {
+    background-color: rgba(255, 255, 255, .18) !important;
+    color: #fff;
+}
+
+/* ---------------- Encabezado de seccion ---------------- */
+.page-header {
+    margin: 1.75rem 0 1.25rem;
+}
+
+.page-header h1 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.page-header p {
+    color: var(--muted);
+    margin: .2rem 0 0;
+    font-size: .92rem;
+}
+
+/* ---------------- Tarjetas ---------------- */
+.card {
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    box-shadow: none;
+}
+
+.card-header {
+    font-weight: 600;
+    background-color: #fff;
+    border-bottom: 1px solid var(--borde);
+    padding: .9rem 1.15rem;
+    border-radius: 14px 14px 0 0 !important;
+}
+
+.card-body {
+    padding: 1.15rem;
+}
+
+/* ---------------- Botones ---------------- */
+.btn {
+    border-radius: 9px;
+    font-weight: 500;
+    padding: .45rem .9rem;
+}
+
+.btn-sm {
+    border-radius: 7px;
+}
+
+.btn-primary,
+.btn-success {
+    background-color: var(--verde);
+    border-color: var(--verde);
+}
+
+.btn-primary:hover,
+.btn-success:hover {
+    background-color: var(--verde-oscuro);
+    border-color: var(--verde-oscuro);
+}
+
+.btn-outline-primary {
+    color: var(--verde);
+    border-color: var(--verde);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--verde);
+    border-color: var(--verde);
+    color: #fff;
+}
+
+/* ---------------- Formularios ---------------- */
+.form-control,
+.form-select {
+    border-radius: 9px;
+    border-color: #dee2e6;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--verde);
+    box-shadow: 0 0 0 .2rem rgba(21, 128, 61, .12);
+}
+
+.form-label {
+    font-weight: 500;
+    font-size: .9rem;
+    margin-bottom: .35rem;
+}
+
+/* ---------------- Tablas (aireadas) ---------------- */
+.table {
+    margin-bottom: 0;
+}
+
+.table > thead th {
+    font-size: .73rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--muted);
+    font-weight: 600;
+    border-bottom: 1px solid var(--borde);
+    padding: .8rem 1.1rem;
+}
+
+.table > tbody td {
+    padding: .85rem 1.1rem;
+    border-color: var(--linea);
+    vertical-align: middle;
+}
+
+.table-hover > tbody > tr:hover {
+    background-color: #fafbfa;
+}
+
+/* ---------------- Badges (pill sobrio) ---------------- */
+.badge.bg-secondary {
+    background-color: var(--verde-suave) !important;
+    color: var(--verde-oscuro);
+    font-weight: 600;
+    border-radius: 999px;
+    padding: .4em .75em;
+    font-size: .72rem;
+}
+
+/* ---------------- Inputs de goles ---------------- */
+.goles-input {
+    width: 58px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+/* ---------------- Pantallas de login / registro ---------------- */
+.auth-wrap {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+.auth-box {
+    width: 100%;
+    max-width: 410px;
+}
+
+.auth-brand {
+    text-align: center;
+    margin-bottom: 1.25rem;
+}
+
+.auth-brand .logo {
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--verde-oscuro);
+}
+
+.auth-brand .tagline {
+    color: var(--muted);
+    font-size: .92rem;
+    margin-top: .15rem;
+}
+
+/* ---------------- Sub-navegacion del admin ---------------- */
+.nav-tabs {
+    border-bottom: 1px solid var(--borde);
+}
+
+.nav-tabs .nav-link {
+    color: var(--muted);
+    font-weight: 500;
+    border: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+}
+
+.nav-tabs .nav-link:hover {
+    color: var(--verde-oscuro);
+    border-color: transparent;
+}
+
+.nav-tabs .nav-link.active {
+    color: var(--verde-oscuro);
+    font-weight: 600;
+    background: transparent;
+    border-bottom: 2px solid var(--verde);
+}
+
+/* Texto de marcador / pronostico en tablas */
+.marcador {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}

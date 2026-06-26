@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!-- Barra de navegacion reutilizable. Parametro 'activo' marca la seccion actual. -->
+<nav th:fragment="navbar(activo)" class="navbar navbar-expand navbar-dark prode-navbar">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/partidos}">⚽ Prode</a>
+        <ul class="navbar-nav me-auto mb-0">
+            <!-- Secciones del jugador: ocultas para el admin (no participa) -->
+            <li class="nav-item" th:if="${usuario != null and !usuario.admin}">
+                <a class="nav-link" th:classappend="${activo == 'partidos'} ? 'active'"
+                   th:href="@{/partidos}">Partidos</a>
+            </li>
+            <li class="nav-item" th:if="${usuario != null and !usuario.admin}">
+                <a class="nav-link" th:classappend="${activo == 'mis'} ? 'active'"
+                   th:href="@{/mis-pronosticos}">Mis pronósticos</a>
+            </li>
+            <li class="nav-item" th:if="${usuario != null and !usuario.admin}">
+                <a class="nav-link" th:classappend="${activo == 'tabla'} ? 'active'"
+                   th:href="@{/ranking}">Tabla</a>
+            </li>
+            <li class="nav-item" th:if="${usuario != null and !usuario.admin}">
+                <a class="nav-link" th:classappend="${activo == 'grupos'} ? 'active'"
+                   th:href="@{/grupos}">Grupos</a>
+            </li>
+        </ul>
+        <span class="navbar-text text-light me-3" th:if="${usuario != null}">
+            <span th:text="${usuario.display}">user</span>
+            <!-- El tipo de cuenta solo se muestra para el admin -->
+            <span class="badge bg-secondary" th:if="${usuario.admin}">ADMIN</span>
+        </span>
+        <a class="btn btn-sm btn-outline-light" th:if="${usuario != null}" th:href="@{/logout}">Salir</a>
+    </div>
+</nav>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabla — Prode</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<nav th:replace="~{fragments/nav :: navbar('tabla')}"></nav>
+
+<main class="container my-4">
+
+    <div class="page-header">
+        <h1>Tabla de posiciones</h1>
+        <p>Ranking general de todos los jugadores.</p>
+    </div>
+
+    <p th:if="${#lists.isEmpty(ranking)}" class="text-muted">Todavía no hay jugadores en la tabla.</p>
+
+    <div class="card" th:unless="${#lists.isEmpty(ranking)}">
+        <div class="card-body p-0">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                <tr>
+                    <th style="width: 60px">#</th>
+                    <th>Jugador</th>
+                    <th class="text-center">Puntos</th>
+                    <th class="text-center">Plenos</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="r : ${ranking}"
+                    th:classappend="${r.email == usuario.email} ? 'table-active'">
+                    <td class="marcador" th:text="${r.posicion}">1</td>
+                    <td th:text="${r.nombre != null ? r.nombre : r.email}">Jugador</td>
+                    <td class="text-center marcador" th:text="${r.puntos}">0</td>
+                    <td class="text-center" th:text="${r.plenos}">0</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>
